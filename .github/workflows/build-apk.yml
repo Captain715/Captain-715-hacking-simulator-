@@ -10,10 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Decode project source
-        run: |
-          base64 -d project-source.zip.b64 > /tmp/captain715-source.zip
-          unzip -o /tmp/captain715-source.zip -d .
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
