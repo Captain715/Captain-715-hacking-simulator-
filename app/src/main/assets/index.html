@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Captain 715 | System Diagnostics</title>
+<style>
+:root{--bg:#05090b;--panel:#0b1215;--line:#1b3035;--green:#73fbd3;--muted:#789095;--amber:#e8b76a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#112126,#05090b 65%);color:#d8e7e8;font:14px system-ui,sans-serif;min-height:100vh;padding:18px}
+.wrap{max-width:520px;margin:auto}.brand{letter-spacing:3px;color:var(--green);font-size:11px;font-weight:800}.head{display:flex;justify-content:space-between;align-items:center;margin:18px 0}.title{font-size:25px;font-weight:800;letter-spacing:-.7px}.pill{border:1px solid #3a655a;color:var(--green);border-radius:20px;padding:6px 10px;font-size:10px;letter-spacing:1px}
+.notice{border:1px solid #65502b;background:#17130c;color:#d9bd88;padding:10px 12px;border-radius:8px;font-size:11px;line-height:1.5;margin:16px 0}
+.panel{background:linear-gradient(145deg,#0d171a,#080d0f);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 12px 35px #0005}
+.row{display:flex;justify-content:space-between;gap:12px}.label{color:var(--muted);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.value{font-size:13px;margin-top:6px}.big{font-size:30px;color:var(--green);font-weight:800;margin:12px 0}.bar{height:5px;background:#17272b;border-radius:10px;overflow:hidden;margin:14px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#3dba9b,var(--green));transition:width .25s}
+.log{height:190px;overflow:auto;background:#030607;border:1px solid #142327;border-radius:8px;padding:12px;font:11px/1.8 ui-monospace,monospace;color:#8ab9ad}.log div:before{content:"› ";color:var(--green)}.actions{display:flex;gap:9px;margin-top:14px}.btn{flex:1;border:1px solid #3c796a;background:#10332d;color:var(--green);padding:13px;border-radius:8px;font-weight:800;letter-spacing:.5px}.btn.secondary{border-color:#334247;background:#10191c;color:#b4c5c7}.btn:disabled{opacity:.45}.foot{text-align:center;color:#52656a;font-size:10px;letter-spacing:1px;margin:18px 0}
+</style></head><body><main class="wrap">
+<div class="brand">C715 // CAPTAIN 715</div><div class="head"><div class="title">SYSTEM<br>DIAGNOSTICS</div><div class="pill">TRAINING MODE</div></div>
+<div class="notice">SIMULATED CYBERSECURITY EXPERIENCE — This app does not scan, access, download from, or change your phone. All activity below is fictional and runs only on this screen.</div>
+<section class="panel"><div class="row"><div><div class="label">Session ID</div><div class="value">C715-TRN-0715</div></div><div style="text-align:right"><div class="label">Environment</div><div class="value" style="color:var(--green)">SANDBOX / OFFLINE</div></div></div><div class="big" id="pct">READY</div><div class="bar"><div class="fill" id="fill"></div></div><div class="row"><span class="label" id="stage">Awaiting operator</span><span class="label" id="count">0 / 5</span></div></section>
+<section class="panel"><div class="label" style="margin-bottom:10px">Diagnostic console · fictional output</div><div class="log" id="log"><div>Training environment initialized.</div><div>No device permissions requested.</div><div>Ready when you are.</div></div><div class="actions"><button class="btn" id="start">START EXPERIENCE</button><button class="btn secondary" id="stop">STOP / RESET</button></div><div class="actions"><button class="btn secondary" id="exit">EXIT APP</button></div></section>
+<div class="foot">NO REAL DEVICE ACCESS · NO NETWORK · NO DATA COLLECTION</div></main>
+<script>
+const lines=["Loading fictional diagnostic modules…","Checking simulated security indicators…","Generating local training report…","Preparing demo package (screen-only)…","Simulation complete — device was never scanned."];
+let timer=null,step=0;const log=document.getElementById("log"),fill=document.getElementById("fill"),pct=document.getElementById("pct"),stage=document.getElementById("stage"),count=document.getElementById("count"),start=document.getElementById("start");
+function add(t){let d=document.createElement("div");d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function reset(){if(timer)clearInterval(timer);timer=null;step=0;fill.style.width="0";pct.textContent="READY";stage.textContent="Awaiting operator";count.textContent="0 / 5";start.disabled=false;add("Session stopped or reset. No device changes were made.")}
+start.onclick=()=>{if(timer)return;start.disabled=true;add("Simulation started. This is fictional screen activity.");timer=setInterval(()=>{step++;fill.style.width=(step*20)+"%";pct.textContent=(step*20)+"%";stage.textContent=step<5?"Processing demo sequence":"Complete";count.textContent=step+" / 5";add(lines[step-1]);if(step===5){clearInterval(timer);timer=null;start.disabled=false;add("RESULT: YOUR PHONE IS SAFE — SIMULATION ONLY.");}},950)};
+document.getElementById("stop").onclick=reset;document.getElementById("exit").onclick=()=>{if(timer)clearInterval(timer);CaptainApp.exitApp()};
+</script></body></html>
