@@ -2,6 +2,10 @@ package com.captain715.simulator
 
 import android.app.Activity
 import android.os.Bundle
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -22,6 +26,24 @@ class MainActivity : Activity() {
         view.loadUrl("file:///android_asset/index.html")
     }
     inner class Bridge {
-        @JavascriptInterface fun exitApp() { runOnUiThread { finish() } }
+        @JavascriptInterface fun pulse(duration: Int) {
+            runOnUiThread {
+                val vibrator = if (Build.VERSION.SDK_INT >= 31) {
+                    (getSystemService(VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
+                } else {
+                    @Suppress("DEPRECATION")
+                    getSystemService(VIBRATOR_SERVICE) as Vibrator
+                }
+                if (vibrator.hasVibrator()) {
+                    val ms = duration.coerceIn(35, 160)
+                    if (Build.VERSION.SDK_INT >= 26) {
+                        vibrator.vibrate(VibrationEffect.createOneShot(ms.toLong(), VibrationEffect.DEFAULT_AMPLITUDE))
+                    } else {
+                        @Suppress("DEPRECATION")
+                        vibrator.vibrate(ms.toLong())
+                    }
+                }
+            }
+        }
     }
 }
